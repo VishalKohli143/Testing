@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Get OTP</title>
+  <style>
+    body { font-family: Arial; display:flex; justify-content:center; margin-top:80px; }
+    .box { width:300px; text-align:center; }
+    input, button { width:100%; padding:10px; margin:6px 0; font-size:16px; }
+    #result { font-size:28px; font-weight:bold; margin-top:15px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h3>OTP Dekhein</h3>
+    <input id="mobile" type="tel" maxlength="10" placeholder="Mobile number">
+    <button onclick="getOtp()">Submit</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    async function getOtp() {
+      const mobile = document.getElementById('mobile').value;
+      const out = document.getElementById('result');
+      const r = await fetch('/get-otp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ mobile })
+      });
+      const d = await r.json();
+      out.textContent = d.otp ? 'OTP: ' + d.otp : d.error;
+    }
+  </script>
+</body>
+</html>

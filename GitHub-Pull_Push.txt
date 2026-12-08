@@ -1,0 +1,40 @@
+https://github.com/VishalKohli143/Testing.git
+
+…or create a new repository on the command line
+echo "# Testing" >> README.md
+git init
+git add README.md
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/VishalKohli143/Testing.git
+git push -u origin main
+
+
+…or push an existing repository from the command line
+git remote add origin https://github.com/VishalKohli143/Testing.git
+git branch -M main
+git push -u origin main
+
+1. Push the code Set First
+
+PS E:\Testing_Script> git config --global user.name "VishalKohli143"         
+PS E:\Testing_Script> git config --global user.email "vishalkholi895@gmail.com"
+
+
+2. Push the code
+
+Run these one at a time, using your own repository URL:
+git init
+git add .
+git commit -m "First commit"
+git branch -M main
+git remote add origin https://github.com/USERNAME/REPOSITORY.git
+git push -u origin main
+
+Later updates
+
+git add .
+git commit -m "Describe your change"
+git push
+
+
