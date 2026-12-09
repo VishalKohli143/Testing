@@ -8,7 +8,7 @@ app.use(express.static('public'));
 const pool = mysql.createPool({
   host: 'db-service.moeving.app',
   user: 'data_studio',
-  password: 'data@1234',
+  password: 'data@3214',
   database: 'moevingdb'
 });
 
